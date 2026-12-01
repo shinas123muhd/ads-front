@@ -60,6 +60,10 @@ export function Navbar({ onBookCall }: NavbarProps) {
                   onClick={(e) => {
                     e.preventDefault();
                     setActiveHref(item.href);
+                    const targetId = item.href.replace(/^#/, "");
+                    document
+                      .getElementById(targetId)
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                   className={`group relative inline-flex items-center text-[14px] font-medium tracking-tight transition-colors duration-200 ${
                     isActive

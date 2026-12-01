@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, Flame, TrendingUp, Zap } from "lucide-react";
 import { AD_CREATIVE_CARDS, type AdCreativeCard } from "@/constants/hero";
 
 gsap.registerPlugin(useGSAP);
@@ -17,91 +17,40 @@ function AdCardTile({ card }: { card: AdCreativeCard }) {
         transformStyle: "preserve-3d",
       }}
     >
-      <div
-        className={`flex h-full w-full flex-col justify-between overflow-hidden rounded-xl p-3 shadow-[0_24px_40px_-10px_rgba(0,0,0,0.34)] ring-1 ring-black/15 transition-transform duration-300 group-hover:scale-[1.06] sm:rounded-2xl sm:p-3.5 ${card.bgClass} ${card.textClass}`}
-      >
-      {/* Top Row: Tag + Mini Icon */}
-      <div className="flex items-center justify-between">
-        <span className="rounded-full bg-black/10 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest backdrop-blur-xs">
-          {card.tag}
-        </span>
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/10">
-          {card.variant === "sport" ? (
-            <Flame className="h-3.5 w-3.5" />
-          ) : card.variant === "gradient" ? (
-            <TrendingUp className="h-3.5 w-3.5" />
-          ) : card.variant === "bold-type" ? (
-            <Zap className="h-3.5 w-3.5" />
-          ) : (
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl bg-[#181303] p-3 text-white shadow-[0_24px_40px_-10px_rgba(0,0,0,0.34)] ring-1 ring-black/15 transition-transform duration-300 group-hover:scale-[1.06] sm:rounded-2xl sm:p-3.5">
+        {/* Full-bleed Gen-Z Service Image */}
+        <Image
+          src={card.imageSrc}
+          alt={card.title}
+          fill
+          sizes="(max-width: 640px) 176px, 224px"
+          className="object-cover"
+        />
+
+        {/* Subtle gradient scrim for crisp label legibility */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/35" />
+
+        {/* Top Row: Service Tag + Arrow */}
+        {/* <div className="relative z-10 flex items-center justify-between">
+          <span className="rounded-full bg-black/50 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-[#F7C600] backdrop-blur-xs">
+            {card.tag}
+          </span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs">
             <ArrowUpRight className="h-3.5 w-3.5" />
-          )}
-        </span>
-      </div>
-
-      {/* Decorative Graphic Layer matching reference cards */}
-      {card.variant === "editorial" && (
-        <div className="pointer-events-none my-auto flex items-center justify-center">
-          <div className="relative h-16 w-28 overflow-hidden rounded-lg border-2 border-[#111111]/15 bg-[#D49B1A]/50 shadow-inner">
-            <div className="absolute inset-x-0 top-1/2 h-6 -translate-y-1/2 -rotate-3 bg-[#111111]/15" />
-            <div className="flex h-full items-center justify-center font-serif text-lg font-bold italic tracking-tight text-[#111111]">
-              ROAS ×3.8
-            </div>
-          </div>
-        </div>
-      )}
-
-      {card.variant === "sport" && (
-        <div className="pointer-events-none my-auto flex flex-col items-center justify-center">
-          <div className="text-3xl font-black tracking-tighter uppercase leading-none sm:text-4xl">
-            {card.title}
-          </div>
-          <div className="mt-2 h-11 w-11 rounded-full bg-gradient-to-tr from-[#1a0b07] via-[#7c2d12] to-[#fb923c] shadow-md ring-2 ring-white/25" />
-        </div>
-      )}
-
-      {card.variant === "minimal" && (
-        <div className="pointer-events-none my-auto flex items-center justify-center">
-          <span className="font-serif text-3xl font-bold tracking-[0.18em] text-[#1C1917] sm:text-4xl">
-            {card.title}
           </span>
-        </div>
-      )}
+        </div> */}
 
-      {card.variant === "bold-type" && (
-        <div className="pointer-events-none my-auto">
-          <p className="whitespace-pre-line text-2xl font-black uppercase leading-[0.92] tracking-tighter sm:text-3xl">
-            {card.title}
-          </p>
-        </div>
-      )}
-
-      {card.variant === "illustration" && (
-        <div className="pointer-events-none my-auto flex items-center justify-center">
-          <div className="relative flex h-20 w-28 items-center justify-center rounded-xl border border-[#F7C600]/30 bg-[#F7C600]/10">
-            <span className="font-serif text-xl font-bold italic text-[#F7C600]">
+        {/* Bottom Caption */}
+        <div className="relative z-10 flex items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-extrabold leading-tight tracking-tight text-white sm:text-sm">
               {card.title}
-            </span>
+            </p>
+            <p className="text-[10px] font-medium text-white/75">
+              {card.subtitle}
+            </p>
           </div>
         </div>
-      )}
-
-      {card.variant === "gradient" && (
-        <div className="pointer-events-none my-auto flex items-center justify-center">
-          <span className="text-3xl font-black tracking-tight text-white drop-shadow-sm sm:text-4xl">
-            {card.title}
-          </span>
-        </div>
-      )}
-
-      {/* Bottom Caption */}
-      <div className="flex items-center justify-between border-t border-current/15 pt-2">
-        <span className="text-[11px] font-bold tracking-tight opacity-90">
-          {card.subtitle}
-        </span>
-        <span className="text-[10px] font-semibold uppercase tracking-wider opacity-70">
-          Case
-        </span>
-      </div>
       </div>
     </div>
   );

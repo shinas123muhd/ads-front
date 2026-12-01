@@ -8,13 +8,11 @@ export interface NavItem {
 export interface AdCreativeCard {
   id: string;
   title: string;
-  subtitle?: string;
+  subtitle: string;
   tag: string;
-  bgClass: string;
-  textClass: string;
+  imageSrc: string;
   rotation: number;
   offsetY: number;
-  variant: "editorial" | "sport" | "minimal" | "bold-type" | "illustration" | "gradient";
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -26,69 +24,57 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const AD_CREATIVE_CARDS: AdCreativeCard[] = [
   {
-    id: "card-renaissance",
-    title: "RAW ATTENTION",
-    subtitle: "3.8x ROAS",
-    tag: "META ADS",
-    bgClass: "bg-[#F4B918]",
-    textClass: "text-[#141414]",
+    id: "service-paid-ads",
+    title: "Paid Ads",
+    subtitle: "Meta & Google Scale",
+    tag: "AD CREATIVE",
+    imageSrc: "/services/paid-ads.jpg",
     rotation: -7,
     offsetY: 16,
-    variant: "editorial",
   },
   {
-    id: "card-drip",
-    title: "DRIP.",
-    subtitle: "Dunk Contest",
-    tag: "PAID SOCIAL",
-    bgClass: "bg-[#E63917]",
-    textClass: "text-white",
+    id: "service-websites",
+    title: "Websites",
+    subtitle: "High-CVR Builds",
+    tag: "WEB DESIGN",
+    imageSrc: "/services/web-design.jpg",
     rotation: 4,
     offsetY: -12,
-    variant: "sport",
   },
   {
-    id: "card-july",
-    title: "JULY",
-    subtitle: "Summer Drop",
-    tag: "CREATIVE",
-    bgClass: "bg-[#EFE6D5]",
-    textClass: "text-[#1C1917]",
+    id: "service-apps",
+    title: "Mobile Apps",
+    subtitle: "iOS & Android",
+    tag: "APP DEV",
+    imageSrc: "/services/mobile-app.jpg",
     rotation: -5,
     offsetY: 22,
-    variant: "minimal",
   },
   {
-    id: "card-stop-waiting",
-    title: "STOP\nWAITING",
-    subtitle: "Scale Today",
-    tag: "GOOGLE ADS",
-    bgClass: "bg-[#F7C600]",
-    textClass: "text-[#111111]",
+    id: "service-branding",
+    title: "Brand Studio",
+    subtitle: "Gen-Z Identity",
+    tag: "BRANDING",
+    imageSrc: "/services/brand-identity.jpg",
     rotation: 6,
     offsetY: 14,
-    variant: "bold-type",
   },
   {
-    id: "card-studio",
-    title: "NO FLUFF",
-    subtitle: "Pure Revenue",
-    tag: "UGC + MOTION",
-    bgClass: "bg-[#121212]",
-    textClass: "text-[#F7C600]",
+    id: "service-seo",
+    title: "SEO & Search",
+    subtitle: "Organic Growth",
+    tag: "SEARCH",
+    imageSrc: "/services/seo-growth.jpg",
     rotation: -8,
     offsetY: -10,
-    variant: "illustration",
   },
   {
-    id: "card-bloom",
-    title: "BLOOM",
-    subtitle: "+240% CVR",
-    tag: "PERFORMANCE",
-    bgClass: "bg-gradient-to-br from-[#F97316] via-[#F59E0B] to-[#DC2626]",
-    textClass: "text-white",
+    id: "service-ugc",
+    title: "UGC & Motion",
+    subtitle: "Viral Content",
+    tag: "VIDEO ADS",
+    imageSrc: "/services/ugc-motion.jpg",
     rotation: 7,
     offsetY: 18,
-    variant: "gradient",
   },
 ];

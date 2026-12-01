@@ -20,10 +20,10 @@ const INITIAL_VALUES: BookCallFormValues = {
 };
 
 const SPEND_OPTIONS = [
-  "$5k – $15k / mo",
-  "$15k – $50k / mo",
-  "$50k – $150k / mo",
-  "$150k+ / mo",
+  "₹50k – ₹2L / mo",
+  "₹2L – ₹5L / mo",
+  "₹5L – ₹15L / mo",
+  "₹15L+ / mo",
 ];
 
 export function BookCallModal({ isOpen, onClose }: BookCallModalProps) {
@@ -122,7 +122,7 @@ export function BookCallModal({ isOpen, onClose }: BookCallModalProps) {
                         id="name"
                         name="name"
                         type="text"
-                        placeholder="Alex Rivera"
+                        placeholder="Aarav Sharma"
                         className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none transition-colors focus:border-[#111111] ${
                           errors.name && touched.name
                             ? "border-red-500"
@@ -147,7 +147,7 @@ export function BookCallModal({ isOpen, onClose }: BookCallModalProps) {
                         id="email"
                         name="email"
                         type="email"
-                        placeholder="alex@brand.com"
+                        placeholder="aarav@brand.in"
                         className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none transition-colors focus:border-[#111111] ${
                           errors.email && touched.email
                             ? "border-red-500"
@@ -174,7 +174,7 @@ export function BookCallModal({ isOpen, onClose }: BookCallModalProps) {
                         id="company"
                         name="company"
                         type="text"
-                        placeholder="Acme Studio"
+                        placeholder="Kala Studio"
                         className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#111111] outline-none transition-colors focus:border-[#111111] ${
                           errors.company && touched.company
                             ? "border-red-500"
